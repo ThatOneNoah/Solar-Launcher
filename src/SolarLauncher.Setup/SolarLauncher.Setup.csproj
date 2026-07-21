@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>SolarLauncherSetup</AssemblyName>
+    <RootNamespace>SolarLauncher.Setup</RootNamespace>
+    <ApplicationIcon>..\SolarLauncher\Assets\Solar.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.1.0</Version>
+    <Product>Solar Launcher Setup</Product>
+    <Description>Windows setup wizard for Solar Launcher.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="..\SolarLauncher\Assets\SolarLogo.jpg" Link="Assets\SolarLogo.jpg" />
+    <EmbeddedResource Include="$(SolarPayloadPath)"
+                      LogicalName="SolarLauncherPayload.zip"
+                      Condition="'$(SolarPayloadPath)' != '' and Exists('$(SolarPayloadPath)')" />
+  </ItemGroup>
+</Project>

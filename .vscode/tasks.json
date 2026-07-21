@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Solar: build",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "SolarLauncher.sln", "-c", "Debug"],
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Solar: run",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["run", "--project", "src/SolarLauncher/SolarLauncher.csproj"],
+      "dependsOn": "Solar: build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Solar: publish Windows x64",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/publish.ps1"],
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}

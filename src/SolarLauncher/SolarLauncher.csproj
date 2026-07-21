@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>SolarLauncher</AssemblyName>
+    <RootNamespace>SolarLauncher</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Solar.ico</ApplicationIcon>
+    <Version>1.1.0</Version>
+    <Authors>Solar Launcher contributors</Authors>
+    <Description>A clean, transparent Roblox companion launcher.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DiscordRichPresence" Version="1.6.1.70" />
+    <Resource Include="Assets\SolarLogo.jpg" />
+  </ItemGroup>
+</Project>

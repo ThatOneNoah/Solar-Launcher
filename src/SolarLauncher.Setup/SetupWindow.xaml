@@ -1,0 +1,110 @@
+<Window x:Class="SolarLauncher.Setup.SetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Solar Launcher Setup" Width="760" Height="500" MinWidth="760" MinHeight="500"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen" Background="#FFF7F7F7">
+    <Window.Resources>
+        <SolidColorBrush x:Key="Gold" Color="#FFD7AE54"/>
+        <SolidColorBrush x:Key="Dark" Color="#FF202020"/>
+        <Style TargetType="TextBlock"><Setter Property="Foreground" Value="#FF1A1A1A"/></Style>
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="MinWidth" Value="92"/><Setter Property="Height" Value="34"/><Setter Property="Padding" Value="16,0"/>
+            <Setter Property="Background" Value="{StaticResource Gold}"/><Setter Property="Foreground" Value="#FF171717"/>
+            <Setter Property="BorderBrush" Value="#30000000"/><Setter Property="BorderThickness" Value="1"/><Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Background" Value="#FFFFFFFF"/><Setter Property="Foreground" Value="#FF202020"/><Setter Property="BorderBrush" Value="#38000000"/>
+        </Style>
+        <Style x:Key="PageTitle" TargetType="TextBlock"><Setter Property="FontSize" Value="26"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+        <Style x:Key="Muted" TargetType="TextBlock"><Setter Property="Foreground" Value="#FF626262"/><Setter Property="FontSize" Value="13"/></Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="220"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Border Background="#FF202020">
+            <Grid Margin="25,28">
+                <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <StackPanel>
+                    <Border Width="72" Height="72" CornerRadius="8" Background="White" HorizontalAlignment="Left">
+                        <Image Source="/Assets/SolarLogo.jpg" Stretch="UniformToFill"/>
+                    </Border>
+                    <TextBlock Text="Solar Launcher" Foreground="White" FontSize="21" FontWeight="SemiBold" Margin="0,17,0,5"/>
+                    <TextBlock Text="Windows Setup" Foreground="#FFB8B8B8" FontSize="13"/>
+                    <StackPanel Margin="0,38,0,0">
+                        <TextBlock x:Name="StepWelcome" Text="01   Welcome" Foreground="{StaticResource Gold}" FontWeight="SemiBold" Margin="0,0,0,17"/>
+                        <TextBlock x:Name="StepOptions" Text="02   Install options" Foreground="#FF8E8E8E" Margin="0,0,0,17"/>
+                        <TextBlock x:Name="StepInstall" Text="03   Installing" Foreground="#FF8E8E8E" Margin="0,0,0,17"/>
+                        <TextBlock x:Name="StepFinish" Text="04   Finish" Foreground="#FF8E8E8E"/>
+                    </StackPanel>
+                </StackPanel>
+                <TextBlock Grid.Row="1" Text="Per-user installation&#x0a;No administrator rights required" Foreground="#FF8E8E8E" FontSize="11" LineHeight="18"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="64"/></Grid.RowDefinitions>
+            <Grid Margin="36,34,36,20">
+                <Grid x:Name="WelcomePage">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Install Solar Launcher" Style="{StaticResource PageTitle}"/>
+                        <TextBlock Text="This setup wizard installs the latest Solar Launcher as a normal Windows application." Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,9,0,26"/>
+                        <Border Background="White" BorderBrush="#22000000" BorderThickness="1" CornerRadius="7" Padding="20">
+                            <StackPanel>
+                                <TextBlock Text="Setup will:" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,13"/>
+                                <TextBlock Text="✓  Install Solar Launcher under your Windows account" Margin="0,0,0,10"/>
+                                <TextBlock Text="✓  Replace old Solar Launcher shortcuts" Margin="0,0,0,10"/>
+                                <TextBlock Text="✓  Preserve your existing profiles and overlay layout" Margin="0,0,0,10"/>
+                                <TextBlock Text="✓  Open Solar’s performance and overlay setup when finished"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <Grid x:Name="OptionsPage" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="Install options" Style="{StaticResource PageTitle}"/>
+                        <TextBlock Text="Choose where Solar Launcher appears in Windows." Style="{StaticResource Muted}" Margin="0,9,0,25"/>
+                        <TextBlock Text="Install location" FontWeight="SemiBold" Margin="0,0,0,7"/>
+                        <TextBox x:Name="InstallPathBox" IsReadOnly="True" Height="34" Padding="9,6" Background="#FFF0F0F0" BorderBrush="#40000000"/>
+                        <TextBlock Text="Solar uses a per-user Local AppData installation, so setup does not need administrator access." Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,7,0,24"/>
+                        <CheckBox x:Name="StartMenuCheck" Content="Add Solar Launcher to the Start menu" IsChecked="True" FontSize="13" Margin="0,0,0,14"/>
+                        <CheckBox x:Name="DesktopCheck" Content="Create a desktop shortcut" IsChecked="True" FontSize="13"/>
+                        <Border Background="#FFFFF7E1" BorderBrush="#40D7AE54" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,25,0,0">
+                            <TextBlock Text="Any old Solar Launcher Start menu entries are replaced with one shortcut named “Solar Launcher.”" TextWrapping="Wrap" Foreground="#FF5B4922"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <Grid x:Name="InstallingPage" Visibility="Collapsed">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Installing Solar Launcher" Style="{StaticResource PageTitle}" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="InstallStatusText" Text="Preparing installation…" Style="{StaticResource Muted}" HorizontalAlignment="Center" Margin="0,10,0,24"/>
+                        <ProgressBar x:Name="InstallProgress" Minimum="0" Maximum="100" Value="0" Height="8" Foreground="{StaticResource Gold}"/>
+                        <TextBlock Text="Please keep this window open while setup updates the application and Windows shortcuts." Style="{StaticResource Muted}" TextWrapping="Wrap" TextAlignment="Center" Margin="25,18,25,0"/>
+                    </StackPanel>
+                </Grid>
+
+                <Grid x:Name="FinishPage" Visibility="Collapsed">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="390">
+                        <Border Width="62" Height="62" CornerRadius="31" Background="#FFE8F5EB">
+                            <TextBlock Text="✓" Foreground="#FF268445" FontSize="31" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Solar Launcher is installed" Style="{StaticResource PageTitle}" HorizontalAlignment="Center" Margin="0,20,0,8"/>
+                        <TextBlock Text="The old shortcut has been replaced. Solar Launcher is ready from the Start menu." Style="{StaticResource Muted}" TextWrapping="Wrap" TextAlignment="Center"/>
+                        <CheckBox x:Name="LaunchCheck" Content="Open Solar Launcher and finish personalization" IsChecked="True" HorizontalAlignment="Center" Margin="0,24,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+
+            <Border Grid.Row="1" Background="#FFF1F1F1" BorderBrush="#22000000" BorderThickness="0,1,0,0">
+                <Grid Margin="20,0">
+                    <Button x:Name="CancelButton" Content="Cancel" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" VerticalAlignment="Center" Click="Cancel_Click"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Button x:Name="BackButton" Content="Back" Style="{StaticResource SecondaryButton}" Visibility="Hidden" Margin="0,0,9,0" Click="Back_Click"/>
+                        <Button x:Name="NextButton" Content="Next" Style="{StaticResource PrimaryButton}" Click="Next_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,64 @@
+<Window x:Class="SolarLauncher.Views.SetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Set up Solar Launcher" Width="820" Height="540" ResizeMode="NoResize"
+        WindowStyle="None" WindowStartupLocation="CenterScreen" Background="#FF202020">
+    <Window.Resources>
+        <Style x:Key="StepDot" TargetType="Border"><Setter Property="Width" Value="28"/><Setter Property="Height" Value="28"/><Setter Property="CornerRadius" Value="14"/><Setter Property="Background" Value="#FF383838"/><Setter Property="Margin" Value="0,0,0,12"/></Style>
+        <Style x:Key="ProfileChoice" TargetType="RadioButton">
+            <Setter Property="Margin" Value="0,0,0,9"/><Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+                <Border x:Name="Chrome" Background="#FF292929" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="5" Padding="15,13">
+                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="28"/><ColumnDefinition/></Grid.ColumnDefinitions><TextBlock Text="{TemplateBinding Tag}" FontFamily="Segoe Fluent Icons" FontSize="16"/><ContentPresenter Grid.Column="1"/></Grid>
+                </Border>
+                <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="Background" Value="#FF313131"/></Trigger><Trigger Property="IsChecked" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource SolarGoldBrush}"/><Setter TargetName="Chrome" Property="Background" Value="#FF33312B"/></Trigger></ControlTemplate.Triggers>
+            </ControlTemplate></Setter.Value></Setter>
+        </Style>
+        <Style x:Key="CaptionButton" TargetType="Button" BasedOn="{StaticResource GhostButton}"><Setter Property="Width" Value="46"/><Setter Property="Height" Value="42"/><Setter Property="Padding" Value="0"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/></Style>
+    </Window.Resources>
+
+    <Border BorderBrush="#38FFFFFF" BorderThickness="1" Background="#FF202020">
+        <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="42"/><RowDefinition/><RowDefinition Height="66"/></Grid.RowDefinitions>
+            <Grid Background="#FF1F1F1F" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <StackPanel Orientation="Horizontal" Margin="13,0" VerticalAlignment="Center"><Image Source="/Assets/SolarLogo.jpg" Width="24" Height="24"/><TextBlock Text="Solar Launcher setup" Margin="9,0,0,0" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
+                <Button Style="{StaticResource CaptionButton}" Content="&#xE8BB;" FontFamily="Segoe Fluent Icons" HorizontalAlignment="Right" Click="Close_Click"/>
+            </Grid>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="190"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <Border Background="#FF1B1B1B" BorderBrush="#20FFFFFF" BorderThickness="0,1,1,0">
+                    <StackPanel Margin="24,28">
+                        <Border Width="62" Height="62" CornerRadius="7" Background="White" HorizontalAlignment="Left"><Image Source="/Assets/SolarLogo.jpg" Stretch="UniformToFill"/></Border>
+                        <TextBlock Text="Solar Launcher" FontSize="18" FontWeight="SemiBold" Margin="0,14,0,4"/><TextBlock Text="Setup" Style="{StaticResource PageSubtitle}" Margin="0,0,0,25"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="38"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                            <StackPanel><Border x:Name="StepDot1" Style="{StaticResource StepDot}" Background="{StaticResource SolarGradient}"><TextBlock Text="1" Foreground="#FF202020" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><Border x:Name="StepDot2" Style="{StaticResource StepDot}"><TextBlock Text="2" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><Border x:Name="StepDot3" Style="{StaticResource StepDot}"><TextBlock Text="3" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><Border x:Name="StepDot4" Style="{StaticResource StepDot}"><TextBlock Text="4" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></StackPanel>
+                            <StackPanel Grid.Column="1"><TextBlock Text="Welcome" Margin="0,6,0,24"/><TextBlock Text="Performance" Margin="0,0,0,24"/><TextBlock Text="Overlay" Margin="0,0,0,24"/><TextBlock Text="Finish"/></StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Grid Grid.Column="1" Margin="34,28,34,22">
+                    <Grid x:Name="WelcomePage">
+                        <StackPanel VerticalAlignment="Center"><TextBlock Text="Welcome to Solar Launcher" Style="{StaticResource PageTitle}"/><TextBlock Text="A Windows companion for the official Roblox Player." Style="{StaticResource PageSubtitle}" Margin="0,7,0,24"/><Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="What Solar does" Style="{StaticResource SectionTitle}"/><TextBlock Text="Launches Roblox directly, applies reversible performance settings, and shows an optional click-through overlay with FPS, ping, and input." TextWrapping="Wrap" Foreground="{StaticResource TextMutedBrush}" Margin="0,10,0,0"/><Border Background="#142FCB7D" BorderBrush="#306CCB8B" BorderThickness="1" CornerRadius="5" Padding="12" Margin="0,18,0,0"><TextBlock Text="Companion only — no injection, memory editing, exploits, or input automation." Foreground="{StaticResource SuccessBrush}" TextWrapping="Wrap"/></Border></StackPanel></Border></StackPanel>
+                    </Grid>
+
+                    <Grid x:Name="PerformancePage" Visibility="Collapsed">
+                        <StackPanel><TextBlock Text="Choose a performance profile" Style="{StaticResource PageTitle}"/><TextBlock x:Name="SystemSummaryText" Text="Solar is checking your PC…" Style="{StaticResource PageSubtitle}" TextWrapping="Wrap" Margin="0,7,0,20"/><RadioButton x:Name="EcoChoice" GroupName="Tier" Style="{StaticResource ProfileChoice}" Tag="&#xE945;" Content="Eco · Low-end" ToolTip="Stable frame times and light rendering."/><RadioButton x:Name="BalancedChoice" GroupName="Tier" Style="{StaticResource ProfileChoice}" Tag="&#xE9D9;" Content="Balanced · Mid-range" ToolTip="Sensible effects and image quality." IsChecked="True"/><RadioButton x:Name="UltraChoice" GroupName="Tier" Style="{StaticResource ProfileChoice}" Tag="&#xE945;" Content="Ultra · High-end" ToolTip="Higher quality for systems with graphics headroom."/></StackPanel>
+                    </Grid>
+
+                    <Grid x:Name="OverlayPage" Visibility="Collapsed">
+                        <StackPanel><TextBlock Text="Set up the overlay" Style="{StaticResource PageTitle}"/><TextBlock Text="Every widget can be moved and resized later. The overlay hides when Roblox is minimized or another app is in front." Style="{StaticResource PageSubtitle}" TextWrapping="Wrap" Margin="0,7,0,20"/><Border Style="{StaticResource Card}"><StackPanel><CheckBox x:Name="OverlayEnabledCheck" Style="{StaticResource ToggleSwitch}" IsChecked="True" Margin="0,0,0,18"><TextBlock Text="Enable the Solar overlay" FontWeight="SemiBold"/></CheckBox><Separator Background="#20FFFFFF"/><CheckBox x:Name="FpsCheck" Style="{StaticResource ToggleSwitch}" IsChecked="True" Margin="0,18,0,18"><TextBlock Text="Approximate FPS"/></CheckBox><CheckBox x:Name="PingCheck" Style="{StaticResource ToggleSwitch}" IsChecked="True" Margin="0,0,0,18"><TextBlock Text="Network ping"/></CheckBox><CheckBox x:Name="KeysCheck" Style="{StaticResource ToggleSwitch}" IsChecked="True"><TextBlock Text="Keystrokes and mouse input"/></CheckBox></StackPanel></Border></StackPanel>
+                    </Grid>
+
+                    <Grid x:Name="FinishPage" Visibility="Collapsed">
+                        <StackPanel VerticalAlignment="Center"><TextBlock Text="Ready to install" Style="{StaticResource PageTitle}"/><TextBlock Text="Solar will appear as a normal Windows app. You can configure Discord Rich Presence from Settings after setup." Style="{StaticResource PageSubtitle}" TextWrapping="Wrap" Margin="0,7,0,22"/><Border Style="{StaticResource Card}"><StackPanel><CheckBox x:Name="StartMenuCheck" Style="{StaticResource ToggleSwitch}" IsChecked="True" Margin="0,0,0,18"><TextBlock Text="Add to Start menu"/></CheckBox><CheckBox x:Name="DesktopCheck" Style="{StaticResource ToggleSwitch}" IsChecked="True"><TextBlock Text="Create desktop shortcut"/></CheckBox></StackPanel></Border></StackPanel>
+                    </Grid>
+                </Grid>
+            </Grid>
+
+            <Grid Grid.Row="2" Background="#FF1B1B1B"><Button x:Name="BackButton" Content="Back" Style="{StaticResource GhostButton}" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20,0" Visibility="Hidden" Click="Back_Click"/><Button x:Name="NextButton" Content="Continue" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,20,0" Click="Next_Click"/></Grid>
+        </Grid>
+    </Border>
+</Window>
